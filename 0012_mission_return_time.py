@@ -2,7 +2,6 @@
 
 import datetime
 from django.db import migrations, models
-from django.utils.timezone import utc
 
 
 class Migration(migrations.Migration):
@@ -15,7 +14,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='mission',
             name='return_time',
-            field=models.DateTimeField(blank=True, default=datetime.datetime(2022, 4, 10, 2, 32, 8, 74540, tzinfo=utc), verbose_name='Heure retour'),
+            field=models.DateTimeField(blank=True, default=datetime.datetime(2022, 4, 10, 2, 32, 8, 74540, tzinfo=datetime.timezone.utc), verbose_name='Heure retour'),
             preserve_default=False,
         ),
     ]

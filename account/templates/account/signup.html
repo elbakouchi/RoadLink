@@ -58,8 +58,11 @@
 
   <div>
     <div style="padding-left: 13%;" class="col s12 z-depth-4 card-panel">
-      <form class="login-form" method="POST" action="/account/signup" >
+      <form class="login-form" method="POST" action="{% url 'account:signup' %}" >
         {% csrf_token %}
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}" />
+        {% endif %}
         <div class="row">
           <div class="input-field col s12 center">
             <img src="{% static 'logo.jpg' %}">
@@ -120,7 +123,7 @@
         </div>
         <div class="row">
           <div class="input-field col s6 m6 l6">
-            <p class="margin medium-small"><a href="http://localhost:8000/account/login">Login Instead!</a></p>
+            <p class="margin medium-small"><a href="{% url 'account:login' %}">Login Instead!</a></p>
           </div>        
         </div>
 

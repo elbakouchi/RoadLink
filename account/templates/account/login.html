@@ -58,8 +58,11 @@
 
   <div id="login-page" class="row">
     <div style="padding-left: 13%;" class="col s12 z-depth-4 card-panel">
-      <form class="login-form" method="POST" action="/account/login" >
+      <form class="login-form" method="POST" action="{% url 'account:login' %}" >
         {% csrf_token %}
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}" />
+        {% endif %}
         <div class="row">
           <div class="input-field col s12 center">
             <img src="{% static 'logo.jpg' %}">
@@ -100,10 +103,10 @@
         </div>
         <div class="row">
           <div class="input-field col s6 m6 l6">
-            <p class="margin medium-small"><a href="http://localhost:8000/account/signup">Register Now!</a></p>
+            <p class="margin medium-small"><a href="{% url 'account:signup' %}">Register Now!</a></p>
           </div>
           <div class="input-field col s6 m6 l6">
-              <p class="margin right-align medium-small"><a href="page-forgot-password.html">Forgot password ?</a></p>
+              <p class="margin right-align medium-small"><a href="{% url 'account:password_reset' %}">Forgot password ?</a></p>
           </div>          
         </div>
 

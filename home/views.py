@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from django.http import Http404
 from django.template import loader
 from django.views.generic.base import TemplateView
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def index(request):

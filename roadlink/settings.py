@@ -39,6 +39,21 @@ DEBUG = True
 ALLOWED_HOSTS = ['localhost', '*']
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
+# URLs that don't require login
+REQUIRE_LOGIN_EXEMPT_URLS = [
+    r'^account/login.*$',
+    r'^account/signup.*$',
+    r'^account/logout.*$',
+    r'^account/password_reset.*$',
+    r'^account/password_reset/done.*$',
+    r'^account/reset/.*$',
+    r'^account/reset/done.*$',
+    r'^admin/.*$',  # Allow access to admin login
+    r'^$',  # Allow access to home page (it might handle redirects)
+    r'^static/.*$',  # Static files
+    r'^media/.*$',  # Media files
+]
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -49,7 +64,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     #'django_adminlte',
-    # 'account.apps.AccountConfig',
+    'account.apps.AccountConfig',
     'adminlte3',
     'adminlte3_theme',
     'driver.apps.DriverConfig',
@@ -85,6 +100,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'roadlink.middleware.RequireLoginMiddleware',
    # "whitenoise.middleware.WhiteNoiseMiddleware"
 ]
 
@@ -133,36 +149,24 @@ ASGI_APPLICATION = 'roadlink.asgi.application'
 #DATABASES = {"default": env.db("DATABASE_URL")}
 #DATABASES["default"]["ATOMIC_REQUESTS"] = True
 
-"""
-DATABASES = {
-   'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'roadlink1',
-        'USER': 'roadlinker',
-        'PASSWORD': '*963.0258/',
-        'HOST': '172.17.208.1',
-        'PORT': '3306',
-    }
-}
-"""
-from urllib.parse import urlparse
-
 # Parse the database URL
 DATABASE_URL = os.environ.get('DATABASE_URL')
-print(urlparse(DATABASE_URL).path[1:], urlparse(DATABASE_URL).username, urlparse(DATABASE_URL).password, urlparse(DATABASE_URL).hostname, urlparse(DATABASE_URL).port)
 if DATABASE_URL:
+    DATABASES = {
+        'default': env.db(),  # Use django-environ to parse DATABASE_URL
+    }
+else:
+    # Fallback to the original configuration if DATABASE_URL is not set
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': urlparse(DATABASE_URL).path[1:],
-            'USER': urlparse(DATABASE_URL).username,
-            'PASSWORD': urlparse(DATABASE_URL).password,
-            'HOST': urlparse(DATABASE_URL).hostname,
-            'PORT': urlparse(DATABASE_URL).port,
+            'NAME': 'roadlink',
+            'USER': 'roadlink',
+            'PASSWORD': '0000',
+            'HOST': 'localhost',
+            'PORT': '5432',
         }
     }
-else:
-    raise ValueError("DATABASE_URL environment variable not set")
 
 # Password validation
 # https://docs.djangoproject.com/en/2.0/ref/settings/#auth-password-validators
@@ -191,14 +195,12 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/2.0/howto/static-files/
 
-STATIC_ROOT = str(ROOT_DIR("staticfiles"))
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 STATIC_URL = '/static/'
 
@@ -212,12 +214,23 @@ STATICFILES_FINDERS = [
 # ------------------------------------------------------------------------------
 # https://django-storages.readthedocs.io/en/latest/#installation
 INSTALLED_APPS += ["storages"]  # noqa F405
+
+# STORAGES configuration for Django 4.2+
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
+
 # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html#settings
-AWS_ACCESS_KEY_ID = env("AWS_ACCESS_KEY_ID")
+AWS_ACCESS_KEY_ID = env("AWS_ACCESS_KEY_ID", default="")
 # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html#settings
-AWS_SECRET_ACCESS_KEY = env("AWS_SECRET_ACCESS_KEY")
+AWS_SECRET_ACCESS_KEY = env("AWS_SECRET_ACCESS_KEY", default="")
 # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html#settings
-AWS_STORAGE_BUCKET_NAME = env("AWS_STORAGE_BUCKET_NAME")
+AWS_STORAGE_BUCKET_NAME = env("AWS_STORAGE_BUCKET_NAME", default="")
 # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html#settings
 AWS_AUTO_CREATE_BUCKET = True
 # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html#settings
@@ -232,13 +245,16 @@ AWS_S3_OBJECT_PARAMETERS = {
 # STATIC
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#static-root
-#STATIC_ROOT = str(ROOT_DIR("staticfiles"))
-#print(STATIC_ROOT)
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
 # https://docs.djangoproject.com/en/dev/ref/settings/#static-url
-STATIC_URL = "/static/"
+STATIC_URL = '/static/'
+
 # https://docs.djangoproject.com/en/dev/ref/contrib/staticfiles/#std:setting-STATICFILES_DIRS
-#STATICFILES_DIRS = [str(APPS_DIR.path("static"))]
-#print(STATICFILES_DIRS)
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
+
 # https://docs.djangoproject.com/en/dev/ref/contrib/staticfiles/#staticfiles-finders
 STATICFILES_FINDERS = [
     "django.contrib.staticfiles.finders.FileSystemFinder",
@@ -247,10 +263,8 @@ STATICFILES_FINDERS = [
 
 # MEDIA
 # ------------------------------------------------------------------------------
-# DEFAULT_FILE_STORAGE = "bootcamp.storage_backends.MediaStorage"
-DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
-# MEDIA_URL = f"https://s3.amazonaws.com/{AWS_STORAGE_BUCKET_NAME}/"
 MEDIA_URL = f"https://{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com/"
+MEDIA_ROOT = os.path.join(BASE_DIR, 'roadlink/media')
 
 # WhiteNoise
 # ------------------------------------------------------------------------------
@@ -258,20 +272,15 @@ MEDIA_URL = f"https://{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com/"
 MIDDLEWARE = ["django.middleware.gzip.GZipMiddleware","whitenoise.middleware.WhiteNoiseMiddleware"] + MIDDLEWARE  # noqa F405
 
 
-#MEDIA_URL = 'roadlink/media/'
-
-MEDIA_ROOT = os.path.join(BASE_DIR, 'roadlink/media')
-
+# Email configuration for password reset
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 
 EMAIL_USE_TLS = True
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_HOST_USER = 'email'
-EMAIL_HOST_PASSWORD = 'pass'
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+EMAIL_HOST = env('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT = env('EMAIL_PORT', default=587)
+EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='email')
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='pass')
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='email')
 
 
 Q_CLUSTER = {

@@ -19,9 +19,19 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 admin.site.site_header = 'Le Parc Tahnouate'
+from django.contrib.auth import logout
+from django.shortcuts import redirect
+
+
+# Custom logout view for root logout URL
+def root_logout_view(request):
+    logout(request)
+    return redirect('account:login')
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('account/', include('account.urls')),
+    path('logout/', root_logout_view),
     path('divisions/', include('district.urls')),
     path('bookings/', include('booking.urls')),
     path('budgets/', include('budget.urls')),

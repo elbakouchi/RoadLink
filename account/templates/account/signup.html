@@ -1,151 +1,109 @@
+{% extends 'tailwind/login_base.html' %}
 {% load static %}
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 
+{% block title %}RoadLink - Sign Up{% endblock %}
 
-<!DOCTYPE html>
-<html lang="en">
-
-<!--================================================================================
-    Item Name: Materialize - Material Design Admin Template
-    Version: 3.1
-    Author: GeeksLabs
-    Author URL: http://www.themeforest.net/user/geekslabs
-================================================================================ -->
-
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="msapplication-tap-highlight" content="no">
-  <meta name="description" content="Materialize is a Material Design Admin Template,It's modern, responsive and based on Material Design by Google. ">
-  <meta name="keywords" content="materialize, admin template, dashboard template, flat admin template, responsive admin template,">
-  <title>Road Link</title>
-
-  <!-- Favicons-->
-  <link rel="icon" href="images/favicon/favicon-32x32.png" sizes="32x32">
-  <!-- Favicons-->
-  <link rel="apple-touch-icon-precomposed" href="images/favicon/apple-touch-icon-152x152.png">
-  <!-- For iPhone -->
-  <meta name="msapplication-TileColor" content="#00bcd4">
-  <meta name="msapplication-TileImage" content="images/favicon/mstile-144x144.png">
-  <!-- For Windows Phone -->
-
-
-  <!-- CORE CSS-->
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
-  <link href="{% static 'css/materialize.min.css' %}" rel="stylesheet">
-   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/css/materialize.min.css">
-    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
-<link href="{% static 'css/prism.css' %}" rel="stylesheet">
-<link href="{% static 'css/page-center.css' %}" rel="stylesheet">
-<link href="{% static 'css/scroll.css' %}" rel="stylesheet">
-  
-</head>
-
-<body class="cyan">
-  <!-- Start Page Loading -->
- <!--  <div id="loader-wrapper">
-      <div id="loader"></div>        
-      <div class="loader-section section-left"></div>
-      <div class="loader-section section-right"></div>
-  </div> -->
-  <!-- End Page Loading -->
-
-
-
-  <div>
-    <div style="padding-left: 13%;" class="col s12 z-depth-4 card-panel">
-      <form class="login-form" method="POST" action="{% url 'account:signup' %}" >
-        {% csrf_token %}
-        {% if request.GET.next %}
-            <input type="hidden" name="next" value="{{ request.GET.next }}" />
-        {% endif %}
-        <div class="row">
-          <div class="input-field col s12 center">
-            <img src="{% static 'logo.jpg' %}">
-          </div>
-        </div>
-        {% if form.errors %}
-            <div id="card-alert" class="card red lighten-5">
-                      <div class="card-content red-text">
-                        <p>Invalid Details</p>
-                      </div>
-                    </div>
-            {% endif %}
-        <div class="row">
-          <div class="input-field col s12">
-            {% render_field form.username type="text" id="username" class="validate" %}
-            <label for="username" class="center-align">Username</label>
-          </div>
-        </div>
-        <div class="row">
-          <div class="input-field col s12">
-            {% render_field form.first_name type="text" id="username" class="validate" %}
-            <label for="username" class="center-align">First Name</label>
-          </div>
-        </div>
-        <div class="row">
-          <div class="input-field col s12">
-            {% render_field form.last_name type="text" id="username" class="validate" %}
-            <label for="username" class="center-align">Last Name</label>
-          </div>
-        </div>
-        <div class="row">
-          <div class="input-field col s12">
-            {% render_field form.email type="email" id="username" class="validate" %}
-            <label for="username" class="center-align">Email</label>
-          </div>
-        </div>
-        <div class="row">
-          <div class="input-field col s12">
-            <!-- <i class="mdi-action-lock-outline prefix"></i> -->
-            
-            {% render_field form.password1 type="password" id="password" class="validate" %}
-            <label for="password">Password</label>
-          </div>
-        </div>
-        <div class="row">
-          <div class="input-field col s12">
-            <!-- <i class="mdi-action-lock-outline prefix"></i> -->
-            
-            {% render_field form.password2 type="password" id="password" class="validate" %}
-            <label for="password">Confirm Password</label>
-          </div>
-        </div>
-        
-        <div class="row">
-          <div class="input-field col s12">
-            <input type="submit" class="btn" value="Register">
-          </div>
-        </div>
-        <div class="row">
-          <div class="input-field col s6 m6 l6">
-            <p class="margin medium-small"><a href="{% url 'account:login' %}">Login Instead!</a></p>
-          </div>        
-        </div>
-
-      </form>
+{% block content %}
+<div class="bg-white rounded-2xl shadow-2xl p-8 backdrop-blur-xl bg-opacity-95">
+  <div class="text-center mb-8">
+    <div class="inline-flex items-center justify-center h-16 w-16 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full mb-4">
+      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+      </svg>
     </div>
+    <h2 class="text-3xl font-bold text-gray-800">Create Account</h2>
+    <p class="text-gray-600 mt-2">Sign up to get started with RoadLink</p>
   </div>
-
-
-
-  <!-- ================================================
-    Scripts
-    ================================================ -->
-
-  <!-- jQuery Library -->
-   <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/js/materialize.min.js"></script>
-
-      <!--plugins.js - Some Specific JS codes for Plugin Settings-->
-    <script type="text/javascript" src="{% static 'js/plugins.js' %}"></script>
-    <script type="text/javascript" src="{% static 'js/prism.js' %}"></script>
-    <script type="text/javascript" src="{% static 'js/scroll.js' %}"></script>
-
-</body>
-
-</html>
+  
+  <form class="signup-form" method="POST" action="{% url 'account:signup' %}" >
+    {% csrf_token %}
+    {% if request.GET.next %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}" />
+    {% endif %}
+    
+    {% if form.errors %}
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 flex items-center">
+          <i class="fas fa-exclamation-triangle mr-2"></i> Please correct the errors below.
+        </div>
+    {% endif %}
+    
+    <div class="mb-4">
+      <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+      <div class="relative">
+        <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
+        {% render_field form.username type="text" id="username" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your username" %}
+      </div>
+      {% if form.username.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.username.errors.0 }}</p>
+      {% endif %}
+    </div>
+    
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div>
+        <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+        <div class="relative">
+          <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
+          {% render_field form.first_name type="text" id="first_name" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="First name" %}
+        </div>
+        {% if form.first_name.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.first_name.errors.0 }}</p>
+        {% endif %}
+      </div>
+      
+      <div>
+        <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+        <div class="relative">
+          <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
+          {% render_field form.last_name type="text" id="last_name" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Last name" %}
+        </div>
+        {% if form.last_name.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ form.last_name.errors.0 }}</p>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="mb-4">
+      <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+      <div class="relative">
+        <i class="fas fa-envelope absolute left-3 top-3.5 text-gray-400"></i>
+        {% render_field form.email type="email" id="email" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your email" %}
+      </div>
+      {% if form.email.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.email.errors.0 }}</p>
+      {% endif %}
+    </div>
+    
+    <div class="mb-4">
+      <label for="password1" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+      <div class="relative">
+        <i class="fas fa-lock absolute left-3 top-3.5 text-gray-400"></i>
+        {% render_field form.password1 type="password" id="password1" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your password" %}
+      </div>
+      {% if form.password1.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.password1.errors.0 }}</p>
+      {% endif %}
+    </div>
+    
+    <div class="mb-6">
+      <label for="password2" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+      <div class="relative">
+        <i class="fas fa-lock absolute left-3 top-3.5 text-gray-400"></i>
+        {% render_field form.password2 type="password" id="password2" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Confirm your password" %}
+      </div>
+      {% if form.password2.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.password2.errors.0 }}</p>
+      {% endif %}
+    </div>
+    
+    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 shadow-lg hover:shadow-xl">
+      <i class="fas fa-user-plus mr-2"></i>Create Account
+    </button>
+    
+    <div class="mt-6 text-center">
+      <p class="text-gray-600">Already have an account? <a href="{% url 'account:login' %}" class="font-semibold text-blue-600 hover:text-blue-700 transition">Sign in</a></p>
+    </div>
+  </form>
+</div>
+{% endblock %}

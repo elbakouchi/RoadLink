@@ -1,242 +1,88 @@
+{% extends 'tailwind/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Road Link</title>
 
-    <!-- CSS  -->
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/css/materialize.min.css"
-    />
-    <link
-      href="{% static 'css/style.css' %}"
-      type="text/css"
-      rel="stylesheet"
-      media="screen,projection"
-    />
-    <style>
-      nav {
-        background: #808080; /* fallback for old browsers */
-        background: -webkit-linear-gradient(
-          to right,
-          #3fada8,
-          #808080
-        ); /* Chrome 10-25, Safari 5.1-6 */
-        background: linear-gradient(to right, #3fada8, #808080);
-      }
-    </style>
-  </head>
-  <body>
-    <nav class="white" role="navigation">
-      <div class="nav-wrapper container ">
-        <a id="logo-container" href="#" class="brand-logo white-text"
-          ><font color="black">Road</font> Link</a
-        >
-        <ul class="right hide-on-med-and-down ">
-          <!--  <li><a href="#" class="white-text">Navbar Link</a></li> -->
-        </ul>
+{% block title %}RoadLink - Vehicle Management System{% endblock %}
 
-        <ul id="nav-mobile" class="sidenav">
-          <!--  <li><a href="#">Navbar Link</a></li> -->
-        </ul>
-        <a href="#" data-target="nav-mobile" class="sidenav-trigger"
-          ><i class="material-icons">menu</i></a
-        >
-      </div>
-    </nav>
+{% block page_title %}Dashboard{% endblock %}
 
-    <div id="index-banner" class="parallax-container">
-      <div class="section no-pad-bot">
-        <div class="container">
-          <br /><br />
-          <h1 class="header center teal-text text-lighten-2">
-            <font color="black">Road</font> Link
-          </h1>
-          <div class="row center">
-            <h5 class="header col s12 light center">
-              A solution to all the vehicle management problem !
-            </h5>
-          </div>
-          <div class="row center">
-            <a
-              href="account/login"
-              id="download-button"
-              class="btn-large teal lighten-1"
-              >Login</a
-            >&nbsp &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-            <a
-              href="account/signup"
-              id="download-button"
-              class="btn-large teal lighten-1"
-              >Signup</a
-            >
-          </div>
-          <br /><br />
-        </div>
+{% block content %}
+<div class="max-w-7xl mx-auto px-4">
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-r from-blue-600 to-teal-500 rounded-2xl text-white p-12 mb-12 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">RoadLink Vehicle Management</h1>
+    <p class="text-xl mb-8">A solution to all the vehicle management problems!</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="{% url 'account:login' %}" class="bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-lg transition duration-200">
+        Login
+      </a>
+      <a href="{% url 'account:signup' %}" class="bg-transparent border-2 border-white hover:bg-white/10 text-white font-bold py-3 px-6 rounded-lg transition duration-200">
+        Sign Up
+      </a>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+    <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fas fa-bolt text-blue-600 text-2xl"></i>
       </div>
-      <div class="parallax">
-        <img
-          src="{% static 'background1.jpg' %}"
-          alt="Unsplashed background img 1"
-        />
-      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Speeds up process</h3>
+      <p class="text-gray-600">Road Link allows you to vehicle management in lightning fast speed with a very high efficiency. Road Link is developed in such a way that it can serve all your needs with very high speed.</p>
     </div>
 
-    <div class="container">
-      <div class="section">
-        <!--   Icon Section   -->
-        <div class="row">
-          <div class="col s12 m4">
-            <div class="icon-block">
-              <h2 class="center brown-text">
-                <i class="material-icons">flash_on</i>
-              </h2>
-              <h5 class="center">Speeds up process</h5>
-
-              <p class="light">
-                Road Link allows you to vehicle management in lightning fast
-                speed with a very high efficiency.Road Link is developed in such
-                a way that it can serve all your needs with very high speed
-              </p>
-            </div>
-          </div>
-
-          <div class="col s12 m4">
-            <div class="icon-block">
-              <h2 class="center brown-text">
-                <i class="material-icons">group</i>
-              </h2>
-              <h5 class="center">User Experience Focused</h5>
-
-              <p class="light">
-                User experience is made as simple as possible in Road link for
-                easy use for the users. Every module is created in such a way
-                that it does not create any sort of confusion in the mind of the
-                user making it more user-friendly for the user.
-              </p>
-            </div>
-          </div>
-
-          <div class="col s12 m4">
-            <div class="icon-block">
-              <h2 class="center brown-text">
-                <i class="material-icons">settings</i>
-              </h2>
-              <h5 class="center">Easy to work with</h5>
-
-              <p class="light">
-                We have provided detailed documentation as well as specific
-                examples to help new users get started. We are also always open
-                to feedback and can answer any questions a user may have about
-                Road Link.
-              </p>
-            </div>
-          </div>
-        </div>
+    <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300">
+      <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fas fa-users text-green-600 text-2xl"></i>
       </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">User Experience Focused</h3>
+      <p class="text-gray-600">User experience is made as simple as possible in Road link for easy use for the users. Every module is created in such a way that it does not create any sort of confusion in the mind of the user making it more user-friendly.</p>
     </div>
 
-    <div class="parallax-container valign-wrapper">
-      <div class="section no-pad-bot">
-        <div class="container">
-          <div class="row center">
-            <h5 class="header col s12 light center">
-              Road Link allows you to find the most efficient routes for your
-              trips.
-            </h5>
-          </div>
-        </div>
+    <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300">
+      <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fas fa-cog text-purple-600 text-2xl"></i>
       </div>
-      <div class="parallax">
-        <img src="{% static 'background2.jpg' %}"" alt="Unsplashed background
-        img 2">
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Easy to work with</h3>
+      <p class="text-gray-600">We have provided detailed documentation as well as specific examples to help new users get started. We are also always open to feedback and can answer any questions a user may have about Road Link.</p>
+    </div>
+  </div>
+
+  <!-- Additional Info Section -->
+  <div class="bg-gradient-to-r from-gray-800 to-gray-700 rounded-2xl text-white p-8 mb-12">
+    <h2 class="text-2xl font-bold mb-4 text-center">Efficient Route Management</h2>
+    <p class="text-center text-gray-200">Road Link allows you to find the most efficient routes for your trips.</p>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="bg-white rounded-xl shadow-lg p-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Contact Us</h2>
+    <p class="text-center text-gray-600 mb-8">You can drop Email to us at anytime:</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="text-center p-4 bg-blue-50 rounded-lg">
+        <h3 class="font-bold text-gray-800">Hamza</h3>
+        <p class="text-blue-600">hamza@lepark.ma</p>
+      </div>
+      <div class="text-center p-4 bg-green-50 rounded-lg">
+        <h3 class="font-bold text-gray-800">Youssef</h3>
+        <p class="text-green-600">youssef@lepark.ma</p>
+      </div>
+      <div class="text-center p-4 bg-purple-50 rounded-lg">
+        <h3 class="font-bold text-gray-800">Chaimaa</h3>
+        <p class="text-purple-600">chaimaa@lepark.ma</p>
       </div>
     </div>
+  </div>
 
-    <div class="container">
-      <div class="section">
-        <div class="row">
-          <div class="col s12 center">
-            <h3><i class="mdi-content-send brown-text"></i></h3>
-            <h4>Contact Us</h4>
-            <h5 class="left-align light">
-              You can drop Email to us at anytime :
-            </h5>
-            <div class="row">
-              <div class="col s4">
-                <h5 class="left-align center">
-                  Hamza : hamza@lepark.ma
-                </h5>
-              </div>
-              <div class="col s4">
-                <h5 class="left-align center">
-                  Youssef : youssef@lepark.ma
-                </h5>
-              </div>
-              <div class="col s4">
-                <h5 class="left-align center">
-                  Chaimaa : chaimaa@lepark.ma
-                </h5>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Footer -->
+  <footer class="mt-12 pt-8 border-t border-gray-200">
+    <div class="text-center">
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Road Link Bio</h3>
+      <p class="text-gray-600 mb-4">We are a team of web developers working on this project to help parking professionals.</p>
+      <p class="text-gray-500">Developed by: Youssef, Hamza</p>
+      <p class="text-gray-500 mt-2">Made by Road Link team</p>
     </div>
-
-    <div class="parallax-container valign-wrapper">
-      <div class="section no-pad-bot">
-        <div class="container">
-          <div class="row center">
-            <h5 class="header col s12 light">
-              A modern vehicle management system that can serve all you needs
-            </h5>
-          </div>
-        </div>
-      </div>
-      <div class="parallax">
-        <img src="{% static 'background3.jpg' %}"" alt="Unsplashed background
-        img 3">
-      </div>
-    </div>
-
-    <footer class="page-footer teal">
-      <div class="container">
-        <div class="row">
-          <div class="col l9 s12">
-            <h5 class="white-text">Road Link Bio</h5>
-            <p class="grey-text text-lighten-4">
-              We are a team of web developers working on this project to help parking professionals.
-            </p>
-          </div>
-
-          <div class="col l3 s12">
-            <h5 class="white-text">Developed by</h5>
-            <ul>
-              <li><a class="white-text" href="#!">Youssef</a></li>
-              <li><a class="white-text" href="#!">Hamza</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="footer-copyright">
-        <div class="container">
-          Made by
-          <a class="brown-text text-lighten-3" href="">Road Link team</a>
-        </div>
-      </div>
-    </footer>
-
-    <!--  Scripts-->
-    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
-    <script src="{% static 'js/materialize.js' %}"></script>
-    <script src="{% static 'js/init.js' %}"></script>
-  </body>
-</html>
+  </footer>
+</div>
+{% endblock %}

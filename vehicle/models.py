@@ -20,7 +20,7 @@ class Vehicle(models.Model):
     VEHICLE_STATUS_CHOICES = (
         ('B', 'En mission'),
         ('NB', 'Dans le parc'),
-        ('NB', 'En panne'),
+        ('BR', 'En panne'),
         ('R', 'En réparation'),
         ('A', 'Autre'),
     )

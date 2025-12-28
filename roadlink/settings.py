@@ -65,8 +65,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     #'django_adminlte',
     'account.apps.AccountConfig',
-    'adminlte3',
-    'adminlte3_theme',
+
     'driver.apps.DriverConfig',
     'home.apps.HomeConfig',
     'booking.apps.BookingConfig',
@@ -165,6 +164,11 @@ else:
             'PASSWORD': '0000',
             'HOST': 'localhost',
             'PORT': '5432',
+            'OPTIONS': {
+                'MAX_CONN_AGE': 60,
+                'connect_timeout': 30,
+            },
+            'CONN_MAX_AGE': 60,
         }
     }
 

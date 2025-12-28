@@ -30,15 +30,43 @@ class BookCreateView(CreateView):
     fields = ['source', 'destination', 'distance', 'bookingDate', 'startDate', 'endDate', 'securityDeposit', 'status', 'discountId', 'allottedUser', 'allottedDriver', 'vehicle', 'cost', 'duration']
     template_name = 'booking/booking_form.html'
     success_url = reverse_lazy('book:book_list')
+    
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        # Optimize queryset for foreign key fields to prevent loading too many records
+        try:
+            # Only load available drivers and users
+            form.fields['allottedUser'].queryset = form.fields['allottedUser'].queryset[:50]  # Limit to 50 users
+            form.fields['allottedDriver'].queryset = form.fields['allottedDriver'].queryset.filter(status='NB')[:50]  # Only available drivers, max 50
+            form.fields['vehicle'].queryset = form.fields['vehicle'].queryset.filter(
+                vehicle_status__in=['NB', 'A']
+            ).select_related('parking')[:50]  # Only available vehicles, max 50
+        except Exception:
+            pass  # If queryset optimization fails, use defaults
+        return form
 
 class BookUpdateView(UserPassesTestMixin, UpdateView):
     model = Book
     fields = ['source', 'destination', 'distance', 'bookingDate', 'startDate', 'endDate', 'securityDeposit', 'status', 'discountId', 'allottedUser', 'allottedDriver', 'vehicle', 'cost', 'duration']
     template_name = 'booking/booking_form.html'
     success_url = reverse_lazy('book:book_list')
-
+    
     def test_func(self):
         return self.request.user.is_superuser
+    
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        # Optimize queryset for foreign key fields to prevent loading too many records
+        try:
+            # Only load available drivers and users
+            form.fields['allottedUser'].queryset = form.fields['allottedUser'].queryset[:50]  # Limit to 50 users
+            form.fields['allottedDriver'].queryset = form.fields['allottedDriver'].queryset.filter(status='NB')[:50]  # Only available drivers, max 50
+            form.fields['vehicle'].queryset = form.fields['vehicle'].queryset.filter(
+                vehicle_status__in=['NB', 'A']
+            ).select_related('parking')[:50]  # Only available vehicles, max 50
+        except Exception:
+            pass  # If queryset optimization fails, use defaults
+        return form
 
 class BookDeleteView(UserPassesTestMixin, DeleteView):
     model = Book

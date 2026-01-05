@@ -1,48 +1,69 @@
-{% extends 'tailwind/base.html' %}
+{% extends 'tailwind/list_base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Book List" %}{% endblock %}
+{% block title %}{% trans "Bookings" %}{% endblock %}
 
-{% block content %}
-    <div class="card">
-        <div class="card-header">
-            <h3 class="card-title">{% trans "Books" %}</h3>
-            <div class="card-tools">
-                <a href="{% url 'booking:booking_create' %}" class="btn btn-success">
-                    <i class="fas fa-plus"></i> {% trans "Add New Book" %}
-                </a>
-            </div>
-        </div>
-        <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>{% trans "Source" %}</th>
-                        <th>{% trans "Destination" %}</th>
-                        <th>{% trans "Status" %}</th>
-                        <th>{% trans "Allotted User" %}</th>
-                        <th>{% trans "Actions" %}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for book in books %}
-                        <tr>
-                            <td>{{ book.source }}</td>
-                            <td>{{ book.destination }}</td>
-                            <td>{{ book.get_status_display }}</td>
-                            <td>{{ book.allottedUser }}</td>
-                            <td>
-                                <a href="{% url 'booking:booking_update' book.pk %}" class="btn btn-sm btn-primary">
-                                    <i class="fas fa-edit"></i> {% trans "Edit" %}
-                                </a>
-                                <a href="{% url 'booking:booking_delete' book.pk %}" class="btn btn-sm btn-danger">
-                                    <i class="fas fa-trash"></i> {% trans "Delete" %}
-                                </a>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+{% block list_title %}Bookings{% endblock %}
+{% block list_description %}Manage and track all vehicle bookings{% endblock %}
+
+{% block list_actions %}
+<a href="{% url 'booking:booking_create' %}" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg">
+  <i class="fas fa-plus"></i>
+  {% trans "New Booking" %}
+</a>
+{% endblock %}
+
+{% block table_headers %}
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Source" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Destination" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Status" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "User" %}</th>
+{% endblock %}
+
+{% block table_body %}
+{% if books %}
+  {% for book in books %}
+  <tr class="hover:bg-gray-50 transition-colors">
+    <td class="px-6 py-4 text-sm text-gray-700 font-medium">{{ book.source }}</td>
+    <td class="px-6 py-4 text-sm text-gray-600">{{ book.destination }}</td>
+    <td class="px-6 py-4 text-sm">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold
+        {% if book.status == 'P' %}bg-yellow-100 text-yellow-800
+        {% elif book.status == 'A' %}bg-green-100 text-green-800
+        {% elif book.status == 'C' %}bg-blue-100 text-blue-800
+        {% else %}bg-gray-100 text-gray-800{% endif %}">
+        <i class="fas fa-circle text-current text-xs"></i>
+        {{ book.get_status_display }}
+      </span>
+    </td>
+    <td class="px-6 py-4 text-sm text-gray-600">{{ book.allottedUser|default:"—" }}</td>
+    <td class="px-6 py-4">
+      <div class="flex gap-2">
+        <a href="{% url 'booking:booking_update' book.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors" title="Edit">
+          <i class="fas fa-edit"></i>
+          <span class="hidden sm:inline">Edit</span>
+        </a>
+        <a href="{% url 'booking:booking_delete' book.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg text-sm font-medium transition-colors" title="Delete">
+          <i class="fas fa-trash"></i>
+          <span class="hidden sm:inline">Delete</span>
+        </a>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+{% else %}
+  <tr>
+    <td colspan="5" class="px-6 py-12 text-center">
+      <div class="flex flex-col items-center justify-center">
+        <i class="fas fa-calendar text-gray-300 text-5xl mb-4"></i>
+        <p class="text-gray-500 text-lg font-medium">No bookings yet</p>
+        <p class="text-gray-400 text-sm mt-1">Create your first booking to get started</p>
+      </div>
+    </td>
+  </tr>
+{% endif %}
+{% endblock %}
+
+{% block list_footer %}
+Showing <span class="font-semibold">{{ books|length }}</span> booking{{ books|length|pluralize }}
 {% endblock %}

@@ -11,12 +11,11 @@ from django.urls import reverse_lazy
 from vehicle.models import Vehicle
 from district.models import District
 from budget.models import Budget
-from organism.models import Organism
+from organism.models import Organism, OrganismEmployee
 try:
     from weasyprint import HTML, CSS
 except:
     pass    
-# from weasyprint.text.fonts import FontConfiguration
 import time
 
 
@@ -26,11 +25,10 @@ class Mission(models.Model):
         ('G', 'Essence'),
         ('E', 'Eléctrique'),
         ('H', 'Hybride')
-
     )
     voucher_number = models.PositiveIntegerField('N° Bon', default="", blank=False, null=False)
     vehicle = models.ForeignKey(Vehicle, default=None, on_delete=models.CASCADE, verbose_name='Véhicule')
-    beneficiary = models.CharField(verbose_name='Bénéficiaire', max_length=200, default="")
+    beneficiary = models.ForeignKey(OrganismEmployee, on_delete=models.PROTECT, verbose_name='Bénéficiaire', null=True, blank=True)
     district = models.ForeignKey(District, default=None, null=True, on_delete=models.CASCADE, verbose_name='Division')
     description = models.TextField('Mission', default="", blank=True)
     appointment = models.DateField('Date de mission', default=None)
@@ -39,10 +37,8 @@ class Mission(models.Model):
     destination = models.CharField("Destination", default="", max_length=200, blank=True)
     budget = models.ForeignKey(Budget, default=None, null=True, on_delete=models.CASCADE, verbose_name="Budget")
     quantity = models.PositiveSmallIntegerField('Quantité', default=1, blank=True)
-
     fuel = models.CharField('Type carburant', max_length=2, choices=fuel_CHOICES, default='D')
     observation = models.TextField('Observation', default="", blank=True)
-
     createdAt = models.DateTimeField(auto_now_add=True)
     updatedAt = models.DateTimeField(auto_now=True)
 
@@ -52,7 +48,8 @@ class Mission(models.Model):
         ordering = ("-createdAt",)
 
     def __str__(self):
-        return "%s - %s" % (self.beneficiary, self.vehicle)
+        beneficiary_name = self.beneficiary.full_name if self.beneficiary else "Unknown"
+        return "%s - %s" % (beneficiary_name, self.vehicle)
 
     @admin.action(description='')
     def print_mission_voucher_button(self):

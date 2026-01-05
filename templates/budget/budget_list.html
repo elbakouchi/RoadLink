@@ -1,50 +1,69 @@
-{% extends 'base/base1.html' %}
+{% extends 'tailwind/list_base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Budget List" %}{% endblock %}
+{% block title %}{% trans "Budgets" %}{% endblock %}
 
-{% block content %}
-    <div class="card">
-        <div class="card-header">
-            <h3 class="card-title">{% trans "Budgets" %}</h3>
-            {% if user.is_superuser %}
-            <div class="card-tools">
-                <a href="{% url 'budget:budget_create' %}" class="btn btn-success">
-                    <i class="fas fa-plus"></i> {% trans "Add New Budget" %}
-                </a>
-            </div>
-            {% endif %}
-        </div>
-        <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>{% trans "Title" %}</th>
-                        <th>{% trans "Fiscal Year Start" %}</th>
-                        <th>{% trans "Fiscal Year End" %}</th>
-                        <th>{% trans "Actions" %}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for budget in budgets %}
-                        <tr>
-                            <td>{{ budget.title }}</td>
-                            <td>{{ budget.fiscal_year_start }}</td>
-                            <td>{{ budget.fiscal_year_end }}</td>
-                            <td>
-                                {% if user.is_superuser %}
-                                <a href="{% url 'budget:budget_update' budget.pk %}" class="btn btn-sm btn-primary">
-                                    <i class="fas fa-edit"></i> {% trans "Edit" %}
-                                </a>
-                                <a href="{% url 'budget:budget_delete' budget.pk %}" class="btn btn-sm btn-danger">
-                                    <i class="fas fa-trash"></i> {% trans "Delete" %}
-                                </a>
-                                {% endif %}
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+{% block list_title %}Budgets{% endblock %}
+{% block list_description %}Manage budget allocations and fiscal years{% endblock %}
+
+{% block list_actions %}
+{% if user.is_superuser %}
+<a href="{% url 'budget:budget_create' %}" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg">
+  <i class="fas fa-plus"></i>
+  {% trans "New Budget" %}
+</a>
+{% endif %}
+{% endblock %}
+
+{% block table_headers %}
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Title" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Fiscal Year" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Amount" %}</th>
+{% endblock %}
+
+{% block table_body %}
+{% if budgets %}
+  {% for budget in budgets %}
+  <tr class="hover:bg-gray-50 transition-colors">
+    <td class="px-6 py-4 text-sm text-gray-700 font-medium">{{ budget.title }}</td>
+    <td class="px-6 py-4 text-sm text-gray-600">
+      <span class="inline-flex items-center gap-2 px-2 py-1 rounded bg-blue-50 text-blue-700 text-xs font-medium">
+        <i class="fas fa-calendar"></i>
+        {{ budget.fiscal_year_start|date:"Y" }} - {{ budget.fiscal_year_end|date:"Y" }}
+      </span>
+    </td>
+    <td class="px-6 py-4 text-sm text-gray-600 font-semibold">{{ budget.amount|default:"—" }}</td>
+    <td class="px-6 py-4">
+      {% if user.is_superuser %}
+      <div class="flex gap-2">
+        <a href="{% url 'budget:budget_update' budget.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors" title="Edit">
+          <i class="fas fa-edit"></i>
+          <span class="hidden sm:inline">Edit</span>
+        </a>
+        <a href="{% url 'budget:budget_delete' budget.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg text-sm font-medium transition-colors" title="Delete">
+          <i class="fas fa-trash"></i>
+          <span class="hidden sm:inline">Delete</span>
+        </a>
+      </div>
+      {% else %}
+      <span class="text-gray-400 text-sm">View only</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+{% else %}
+  <tr>
+    <td colspan="4" class="px-6 py-12 text-center">
+      <div class="flex flex-col items-center justify-center">
+        <i class="fas fa-wallet text-gray-300 text-5xl mb-4"></i>
+        <p class="text-gray-500 text-lg font-medium">No budgets yet</p>
+        <p class="text-gray-400 text-sm mt-1">Create a new budget to get started</p>
+      </div>
+    </td>
+  </tr>
+{% endif %}
+{% endblock %}
+
+{% block list_footer %}
+Showing <span class="font-semibold">{{ budgets|length }}</span> budget{{ budgets|length|pluralize }}
 {% endblock %}

@@ -20,12 +20,40 @@ class InsuranceProvider(models.Model):
 '''
 
 
+class ProviderManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(provider_type='provider')
+
+
+class ServiceProviderManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(provider_type='service')
+
+
+class GasSupplierManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(provider_type='gas')
+
+
+class InsuranceProviderManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(provider_type='insurance')
+
+
 class Provider(models.Model):
+    PROVIDER_TYPES = (
+        ('provider', 'Provider'),
+        ('service', 'Service Provider'),
+        ('gas', 'Gas Supplier'),
+        ('insurance', 'Insurance Provider'),
+    )
+
     name = models.CharField("Intitulé", max_length=50, default="")
     email = models.CharField("Adresse email", max_length=100, default="", blank=True)
     phone = models.CharField("Téléphone", max_length=100, default="", blank=True)
     address = models.CharField("Adresse", max_length=100, default="", blank=True)
     rib = models.CharField("R.I.B", max_length=100, default="", blank=True)
+    provider_type = models.CharField(max_length=20, choices=PROVIDER_TYPES, default='provider')
 
     createdAt = models.DateTimeField(auto_now_add=True)
     updatedAt = models.DateTimeField(auto_now=True)
@@ -40,33 +68,51 @@ class Provider(models.Model):
 
 
 class ServiceProvider(Provider):
+    objects = ServiceProviderManager()
+
     class Meta:
         proxy = True
         verbose_name = "Prestataire de services"
         verbose_name_plural = "Prestataires de services"
         ordering = ("-createdAt",)
 
+    def save(self, *args, **kwargs):
+        self.provider_type = 'service'
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.name
 
 
 class GasSupplier(Provider):
+    objects = GasSupplierManager()
+
     class Meta:
         proxy = True
         verbose_name = "Distributeur carburant"
         verbose_name_plural = "Distributeurs carburant"
         ordering = ("-createdAt",)
 
+    def save(self, *args, **kwargs):
+        self.provider_type = 'gas'
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.name
 
 
 class InsuranceProvider(Provider):
+    objects = InsuranceProviderManager()
+
     class Meta:
         proxy = True
         verbose_name = "Assureur"
         verbose_name_plural = "Assureurs"
         ordering = ("-createdAt",)
+
+    def save(self, *args, **kwargs):
+        self.provider_type = 'insurance'
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name

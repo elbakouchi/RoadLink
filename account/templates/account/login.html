@@ -6,68 +6,87 @@
 {% block title %}RoadLink - Login{% endblock %}
 
 {% block content %}
-<div class="bg-white rounded-2xl shadow-2xl p-8 backdrop-blur-xl bg-opacity-95">
+<div class="auth-card">
+  <!-- Header -->
   <div class="text-center mb-8">
-    <div class="inline-flex items-center justify-center h-16 w-16 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full mb-4">
-      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-      </svg>
+    <div class="inline-flex items-center justify-center h-16 w-16 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full mb-4 shadow-lg">
+      <i class="fas fa-road text-white text-2xl"></i>
     </div>
-    <h2 class="text-3xl font-bold text-gray-800">Welcome Back</h2>
-    <p class="text-gray-600 mt-2">Sign in to your account to continue</p>
+    <h1 class="text-3xl font-bold text-gray-800">RoadLink</h1>
+    <p class="text-gray-600 mt-1">Fleet Management System</p>
   </div>
   
-  <form class="login-form" method="POST" action="{% url 'account:login' %}" >
+  <!-- Form -->
+  <form method="POST" action="{% url 'account:login' %}" class="space-y-5">
     {% csrf_token %}
+    
     {% if request.GET.next %}
-        <input type="hidden" name="next" value="{{ request.GET.next }}" />
+      <input type="hidden" name="next" value="{{ request.GET.next }}" />
     {% endif %}
     
+    <!-- Error Messages -->
     {% if form.errors %}
-        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 flex items-center">
-          <i class="fas fa-exclamation-triangle mr-2"></i> Invalid username or password.
+      <div class="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
+        <i class="fas fa-exclamation-circle text-red-600 flex-shrink-0 mt-0.5"></i>
+        <div>
+          <h3 class="font-semibold text-red-800">Login Failed</h3>
+          <p class="text-red-700 text-sm mt-1">Invalid username or password. Please try again.</p>
         </div>
+      </div>
     {% endif %}
     
-    <div class="mb-4">
-      <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+    <!-- Username Field -->
+    <div>
+      <label for="id_username" class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
       <div class="relative">
-        <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
-        {% render_field form.username type="text" id="username" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your username" %}
+        <i class="fas fa-user absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+        {% render_field form.username class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="Enter your username" %}
       </div>
       {% if form.username.errors %}
-        <p class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</p>
+        <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+          <i class="fas fa-circle-exclamation text-xs"></i>
+          {{ form.username.errors.0 }}
+        </p>
       {% endif %}
     </div>
     
-    <div class="mb-6">
-      <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+    <!-- Password Field -->
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <label for="id_password" class="block text-sm font-semibold text-gray-700">Password</label>
+        <a href="{% url 'account:password_reset' %}" class="text-sm text-blue-600 hover:text-blue-700 transition">Forgot?</a>
+      </div>
       <div class="relative">
-        <i class="fas fa-lock absolute left-3 top-3.5 text-gray-400"></i>
-        {% render_field form.password type="password" id="password" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your password" %}
+        <i class="fas fa-lock absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+        {% render_field form.password class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="Enter your password" %}
       </div>
       {% if form.password.errors %}
-        <p class="text-red-500 text-sm mt-1">{{ form.password.errors.0 }}</p>
+        <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+          <i class="fas fa-circle-exclamation text-xs"></i>
+          {{ form.password.errors.0 }}
+        </p>
       {% endif %}
     </div>
     
-    <div class="flex items-center justify-between mb-6">
-      <div class="flex items-center">
-        <input type="checkbox" id="remember-me" name="remember-me" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
-        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
-      </div>
-      <div class="text-sm">
-        <a href="{% url 'account:password_reset' %}" class="font-medium text-blue-600 hover:text-blue-700 transition">Forgot password?</a>
-      </div>
+    <!-- Remember Me -->
+    <div class="flex items-center gap-2">
+      <input type="checkbox" id="remember-me" name="remember-me" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer">
+      <label for="remember-me" class="text-sm text-gray-700 cursor-pointer">Remember me on this device</label>
     </div>
     
-    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 shadow-lg hover:shadow-xl">
-      <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+    <!-- Submit Button -->
+    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-6">
+      <i class="fas fa-sign-in-alt"></i>
+      <span>Sign In</span>
     </button>
-    
-    <div class="mt-6 text-center">
-      <p class="text-gray-600">Don't have an account? <a href="{% url 'account:signup' %}" class="font-semibold text-blue-600 hover:text-blue-700 transition">Sign up here</a></p>
-    </div>
   </form>
+  
+  <!-- Footer -->
+  <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+    <p class="text-gray-600 text-sm">
+      Don't have an account? 
+      <a href="{% url 'account:signup' %}" class="font-semibold text-blue-600 hover:text-blue-700 transition">Create one</a>
+    </p>
+  </div>
 </div>
 {% endblock %}

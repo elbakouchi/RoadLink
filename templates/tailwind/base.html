@@ -93,18 +93,33 @@
                         <h1 class="text-lg font-semibold text-gray-800">{% block page_title %}Dashboard{% endblock %}</h1>
                     </div>
                     
-                    <!-- User Profile -->
-                    <div class="flex items-center">
+                    <!-- User Profile Dropdown -->
+                    <div class="flex items-center relative group">
                         {% if user.is_authenticated %}
-                        <div class="relative">
-                            <div class="flex items-center space-x-3">
-                                <div class="text-right hidden md:block">
-                                    <div class="text-sm font-medium text-gray-700">{{ user.first_name|default:user.username }}</div>
-                                    <div class="text-xs text-gray-500">Admin</div>
-                                </div>
-                                <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 font-medium">
-                                    {{ user.first_name|default:user.username|first|upper }}
-                                </div>
+                        <button class="flex items-center space-x-3 hover:bg-gray-100 rounded-lg px-3 py-2 transition-colors duration-200">
+                            <div class="text-right hidden md:block">
+                                <div class="text-sm font-medium text-gray-700">{{ user.first_name|default:user.username }}</div>
+                                <div class="text-xs text-gray-500">{% if user.is_staff %}Admin{% else %}User{% endif %}</div>
+                            </div>
+                            <div class="h-8 w-8 rounded-full bg-gradient-to-r from-blue-500 to-teal-500 flex items-center justify-center text-white font-medium shadow-sm">
+                                {{ user.first_name|default:user.username|first|upper }}
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500 text-xs"></i>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 top-full">
+                            <div class="py-2">
+                                <a href="{% url 'account:profile' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-user-circle mr-2"></i>Profile
+                                </a>
+                                <a href="{% url 'account:profile' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-cog mr-2"></i>Settings
+                                </a>
+                                <hr class="my-1">
+                                <a href="{% url 'account:logout' %}" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </a>
                             </div>
                         </div>
                         {% endif %}

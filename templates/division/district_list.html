@@ -1,48 +1,68 @@
-{% extends 'base/base1.html' %}
+{% extends 'tailwind/list_base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "District List" %}{% endblock %}
+{% block title %}{% trans "Divisions" %}{% endblock %}
 
-{% block content %}
-    <div class="card">
-        <div class="card-header">
-            <h3 class="card-title">{% trans "Districts" %}</h3>
-            <div class="card-tools">
-                <a href="{% url 'division:district_create' %}" class="btn btn-success">
-                    <i class="fas fa-plus"></i> {% trans "Add New District" %}
-                </a>
-            </div>
-        </div>
-        <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>{% trans "Name" %}</th>
-                        <th>{% trans "Created At" %}</th>
-                        <th>{% trans "Updated At" %}</th>
-                        <th>{% trans "Actions" %}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for district in districts %}
-                        <tr>
-                            <td>{{ district.id }}</td>
-                            <td>{{ district.name }}</td>
-                            <td>{{ district.createdAt }}</td>
-                            <td>{{ district.updatedAt }}</td>
-                            <td>
-                                <a href="{% url 'division:district_update' district.pk %}" class="btn btn-sm btn-primary">
-                                    <i class="fas fa-edit"></i> {% trans "Edit" %}
-                                </a>
-                                <a href="{% url 'division:district_delete' district.pk %}" class="btn btn-sm btn-danger">
-                                    <i class="fas fa-trash"></i> {% trans "Delete" %}
-                                </a>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+{% block list_title %}Divisions{% endblock %}
+{% block list_description %}Manage administrative divisions and districts{% endblock %}
+
+{% block list_actions %}
+<a href="{% url 'division:district_create' %}" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg">
+  <i class="fas fa-plus"></i>
+  {% trans "New Division" %}
+</a>
+{% endblock %}
+
+{% block table_headers %}
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Division Name" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Created" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Updated" %}</th>
+{% endblock %}
+
+{% block table_body %}
+{% if districts %}
+  {% for district in districts %}
+  <tr class="hover:bg-gray-50 transition-colors">
+    <td class="px-6 py-4 text-sm font-semibold text-gray-700">{{ district.name }}</td>
+    <td class="px-6 py-4 text-sm text-gray-600">
+      <span class="inline-flex items-center gap-2">
+        <i class="fas fa-calendar text-gray-400 text-xs"></i>
+        {{ district.createdAt|date:"M d, Y" }}
+      </span>
+    </td>
+    <td class="px-6 py-4 text-sm text-gray-600">
+      <span class="inline-flex items-center gap-2">
+        <i class="fas fa-clock text-gray-400 text-xs"></i>
+        {{ district.updatedAt|date:"M d, Y" }}
+      </span>
+    </td>
+    <td class="px-6 py-4">
+      <div class="flex gap-2">
+        <a href="{% url 'division:district_update' district.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors" title="Edit">
+          <i class="fas fa-edit"></i>
+          <span class="hidden sm:inline">Edit</span>
+        </a>
+        <a href="{% url 'division:district_delete' district.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg text-sm font-medium transition-colors" title="Delete">
+          <i class="fas fa-trash"></i>
+          <span class="hidden sm:inline">Delete</span>
+        </a>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+{% else %}
+  <tr>
+    <td colspan="4" class="px-6 py-12 text-center">
+      <div class="flex flex-col items-center justify-center">
+        <i class="fas fa-map-location-dot text-gray-300 text-5xl mb-4"></i>
+        <p class="text-gray-500 text-lg font-medium">No divisions yet</p>
+        <p class="text-gray-400 text-sm mt-1">Create your first division to get started</p>
+      </div>
+    </td>
+  </tr>
+{% endif %}
+{% endblock %}
+
+{% block list_footer %}
+Showing <span class="font-semibold">{{ districts|length }}</span> division{{ districts|length|pluralize }}
 {% endblock %}

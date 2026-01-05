@@ -41,7 +41,8 @@ class BookCreateView(CreateView):
             form.fields['vehicle'].queryset = form.fields['vehicle'].queryset.filter(
                 vehicle_status__in=['NB', 'A']
             ).select_related('parking')[:50]  # Only available vehicles, max 50
-        except Exception:
+        except Exception as e:
+            print(e)
             pass  # If queryset optimization fails, use defaults
         return form
 

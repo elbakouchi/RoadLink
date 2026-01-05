@@ -1,0 +1,62 @@
+{% extends "tailwind/list_base.html" %}
+{% load i18n %}
+
+{% block list_title %}{% trans "Intervention Types" %}{% endblock %}
+
+{% block list_description %}{% trans "Manage maintenance intervention types" %}{% endblock %}
+
+{% block list_actions %}
+<a href="{% url 'repair:intervention_create' %}" class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-orange-500 to-red-600 text-white font-medium rounded-lg hover:from-orange-600 hover:to-red-700 transition-all duration-200 shadow-md hover:shadow-lg">
+  <i class="fas fa-plus mr-2"></i>
+  {% trans "New Intervention Type" %}
+</a>
+{% endblock %}
+
+{% block table_headers %}
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Name" %}</th>
+{% endblock %}
+
+{% block table_body %}
+{% for intervention in interventions %}
+<tr class="hover:bg-gray-50 transition-colors duration-150">
+  <td class="px-6 py-4 text-sm text-gray-900 font-medium">
+    <div class="flex items-center space-x-3">
+      <div class="h-8 w-8 rounded-full bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center text-white text-sm font-bold shadow-sm">
+        <i class="fas fa-tools"></i>
+      </div>
+      <span>{{ intervention.name }}</span>
+    </div>
+  </td>
+  <td class="px-6 py-4 text-sm text-right space-x-2">
+    <a href="{% url 'repair:intervention_update' intervention.pk %}" class="inline-flex items-center px-3 py-1 bg-blue-50 text-blue-600 rounded hover:bg-blue-100 transition-colors duration-150">
+      <i class="fas fa-edit"></i>
+    </a>
+    {% if user.is_superuser %}
+    <a href="{% url 'repair:intervention_delete' intervention.pk %}" class="inline-flex items-center px-3 py-1 bg-red-50 text-red-600 rounded hover:bg-red-100 transition-colors duration-150">
+      <i class="fas fa-trash"></i>
+    </a>
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="100" class="px-6 py-12 text-center">
+    <div class="flex flex-col items-center justify-center">
+      <i class="fas fa-list text-gray-300 text-5xl mb-4"></i>
+      <p class="text-gray-500 text-lg font-medium">{% trans "No intervention types found" %}</p>
+      <p class="text-gray-400 text-sm mt-1">{% trans "Get started by creating a new intervention type" %}</p>
+    </div>
+  </td>
+</tr>
+{% endfor %}
+{% endblock %}
+
+{% block list_footer %}
+<div class="px-6 py-4 text-sm text-gray-600 border-t border-gray-200">
+  {% blocktrans count counter=interventions|length %}
+    Showing {{ counter }} intervention type
+  {% plural %}
+    Showing {{ counter }} intervention types
+  {% endblocktrans %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'tailwind/form_base.html' %}
+{% load static i18n %}
+
+{% block title %}
+    {% if object.pk %}{% trans "Edit Employee" %}{% else %}{% trans "Create Employee" %}{% endif %}
+{% endblock %}
+
+{% block form_title_edit %}Edit{% endblock %}
+{% block form_title_create %}Create{% endblock %}
+{% block form_subject %}Employee{% endblock %}
+{% block form_description %}Manage employee details, position, and contact information{% endblock %}
+{% block cancel_url %}{% url 'organism:employee_list' %}{% endblock %}

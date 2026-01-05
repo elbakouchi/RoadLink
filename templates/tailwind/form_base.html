@@ -1,0 +1,169 @@
+{% extends 'tailwind/base.html' %}
+{% load static i18n %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <!-- Form Header -->
+  <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800">
+          {% if object.pk %}
+            {% block form_title_edit %}Edit{% endblock %}
+          {% else %}
+            {% block form_title_create %}Create{% endblock %}
+          {% endif %}
+          {% block form_subject %}{% endblock %}
+        </h1>
+        <p class="text-gray-600 mt-2">{% block form_description %}{% endblock %}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Card -->
+  <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+    <form method="post" enctype="multipart/form-data" class="p-6 space-y-6">
+      {% csrf_token %}
+
+      <!-- Display non-field errors -->
+      {% if form.non_field_errors %}
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <div class="flex">
+            <i class="fas fa-exclamation-circle text-red-600 mt-0.5 mr-3"></i>
+            <div>
+              <h3 class="font-semibold text-red-800">Please correct the following errors:</h3>
+              <ul class="mt-2 space-y-1">
+                {% for error in form.non_field_errors %}
+                  <li class="text-red-700">{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Form Fields -->
+      {% for field in form %}
+        {% if field.field.widget.input_type != 'hidden' %}
+          <div class="form-group">
+            <!-- Field Label -->
+            <label for="{{ field.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-2">
+              {{ field.label }}
+              {% if field.field.required %}
+                <span class="text-red-500 ml-1">*</span>
+              {% endif %}
+            </label>
+
+            <!-- Field Help Text -->
+            {% if field.help_text %}
+              <p class="text-sm text-gray-600 mb-2">{{ field.help_text|safe }}</p>
+            {% endif %}
+
+            <!-- Field Widget -->
+            <div class="relative">
+              {% if field.field.widget.input_type == 'checkbox' %}
+                <div class="flex items-center">
+                  {% render_field field class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" %}
+                  <label for="{{ field.id_for_label }}" class="ml-2 block text-sm text-gray-700">
+                    {{ field.label }}
+                  </label>
+                </div>
+              {% elif field.field.widget.input_type == 'textarea' or field.field.widget|stringformat:'s' == 'django.forms.widgets.Textarea' %}
+                {% render_field field class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none" rows="5" placeholder=field.label %}
+              {% elif field.field.widget|stringformat:'s' == 'django.forms.widgets.Select' or field.field.widget|stringformat:'s' == 'django.forms.widgets.RadioSelect' %}
+                {% render_field field class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition bg-white" %}
+              {% elif field.field.widget.input_type == 'file' %}
+                <div class="flex items-center justify-center w-full">
+                  <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition">
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                      <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl mb-2"></i>
+                      <p class="text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                      <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                    </div>
+                    {% render_field field class="hidden" %}
+                  </label>
+                </div>
+              {% elif field.field.widget.input_type == 'date' or field.field.widget.input_type == 'datetime-local' %}
+                {% render_field field class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" %}
+              {% else %}
+                {% render_field field class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder=field.label %}
+              {% endif %}
+            </div>
+
+            <!-- Field Errors -->
+            {% if field.errors %}
+              <div class="mt-2 space-y-1">
+                {% for error in field.errors %}
+                  <p class="text-sm text-red-600 flex items-center">
+                    <i class="fas fa-exclamation-circle mr-2"></i>
+                    {{ error }}
+                  </p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <!-- Hidden fields -->
+          {{ field }}
+        {% endif %}
+      {% endfor %}
+
+      <!-- Form Actions -->
+      <div class="flex justify-between items-center pt-6 border-t border-gray-200">
+        <a href="{% block cancel_url %}#{% endblock %}" class="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition duration-200 font-medium">
+          <i class="fas fa-times mr-2"></i>Cancel
+        </a>
+        <button type="submit" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white rounded-lg transition duration-200 font-semibold shadow-lg hover:shadow-xl">
+          <i class="fas fa-save mr-2"></i>
+          {% if object.pk %}
+            Save Changes
+          {% else %}
+            Create
+          {% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .form-group {
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Improve focus states for better accessibility */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  /* File upload styling */
+  input[type="file"]::file-selector-button {
+    padding: 0.5rem 1rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  input[type="file"]::file-selector-button:hover {
+    background-color: #2563eb;
+  }
+</style>
+{% endblock %}

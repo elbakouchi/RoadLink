@@ -1,0 +1,48 @@
+{% extends "tailwind/form_base.html" %}
+{% load i18n widget_tweaks %}
+
+{% block form_title %}{% trans "Provider Information" %}{% endblock %}
+
+{% block form_description %}{% trans "Create or update provider details" %}{% endblock %}
+
+{% block form_fields %}
+{% for field in form %}
+  {% if field.field.widget.input_type != 'hidden' %}
+  <div class="mb-6 animate-fadeIn">
+    <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+      {{ field.label }}
+      {% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+    </label>
+    
+    {% if field.field.widget.input_type == 'textarea' %}
+      {% render_field field class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent resize-none" %}
+    {% else %}
+      {% render_field field class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" %}
+    {% endif %}
+    
+    {% if field.errors %}
+    <div class="mt-2 flex items-start space-x-2 text-red-600">
+      <i class="fas fa-exclamation-circle mt-1"></i>
+      <div class="text-sm">
+        {% for error in field.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+{% endfor %}
+{% endblock %}
+
+{% block form_actions %}
+<div class="flex justify-between items-center">
+  <button type="submit" class="px-6 py-2 bg-gradient-to-r from-red-500 to-pink-600 text-white font-medium rounded-lg hover:from-red-600 hover:to-pink-700 transition-all duration-200 shadow-md hover:shadow-lg inline-flex items-center">
+    <i class="fas fa-save mr-2"></i>
+    {% trans "Save Provider" %}
+  </button>
+  <a href="{% url 'provider:provider_list' %}" class="px-6 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300 transition-colors duration-200">
+    {% trans "Cancel" %}
+  </a>
+</div>
+{% endblock %}

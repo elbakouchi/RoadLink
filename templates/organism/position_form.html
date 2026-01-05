@@ -1,0 +1,12 @@
+{% extends 'tailwind/form_base.html' %}
+{% load static i18n %}
+
+{% block title %}
+    {% if object.pk %}{% trans "Edit Position" %}{% else %}{% trans "Create Position" %}{% endif %}
+{% endblock %}
+
+{% block form_title_edit %}Edit{% endblock %}
+{% block form_title_create %}Create{% endblock %}
+{% block form_subject %}Position{% endblock %}
+{% block form_description %}Manage position details, code, and salary grade{% endblock %}
+{% block cancel_url %}{% url 'organism:position_list' %}{% endblock %}

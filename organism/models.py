@@ -1,6 +1,25 @@
 from django.db import models
 
 
+class Position(models.Model):
+    """Position/Role model for organization employees"""
+    name = models.CharField("Nom du poste", max_length=100, unique=True)
+    code = models.CharField("Code", max_length=20, unique=True, help_text="Short code for position (e.g., WALI, CAID)")
+    description = models.TextField("Description", blank=True, default="")
+    salary_grade = models.CharField("Classe salariale", max_length=50, blank=True, default="")
+    isActive = models.BooleanField("Actif", default=True)
+    createdAt = models.DateTimeField(auto_now_add=True)
+    updatedAt = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        verbose_name = "Poste"
+        verbose_name_plural = "Postes"
+        ordering = ("name",)
+    
+    def __str__(self):
+        return self.name
+
+
 class Affectation(models.Model):
     name = models.CharField("Intitulé", max_length=150, blank=False)
     createdAt = models.DateTimeField(auto_now_add=True)
@@ -35,3 +54,32 @@ class Organism(models.Model):
 
     def __str__(self):
         return "%s  %s  %s" % (self.province, self.department, self.service)
+
+
+class OrganismEmployee(models.Model):
+    """Employee of an organism who can be a beneficiary of missions"""
+    
+    organism = models.ForeignKey(Organism, on_delete=models.CASCADE, verbose_name="Organisme", related_name="employees")
+    firstName = models.CharField("Prénom", max_length=100)
+    lastName = models.CharField("Nom", max_length=100)
+    email = models.EmailField("Email", blank=True)
+    phoneNumber = models.CharField("Téléphone", max_length=20, blank=True)
+    position = models.ForeignKey(Position, on_delete=models.PROTECT, verbose_name="Poste")
+    address = models.CharField("Adresse", max_length=200, blank=True)
+    nationalId = models.CharField("Numéro d'identité", max_length=20, blank=True, unique=True)
+    isActive = models.BooleanField("Actif", default=True)
+    createdAt = models.DateTimeField(auto_now_add=True)
+    updatedAt = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        verbose_name = "Employé"
+        verbose_name_plural = "Employés"
+        ordering = ("-createdAt",)
+        unique_together = ('organism', 'email')
+    
+    def __str__(self):
+        return f"{self.firstName} {self.lastName} - {self.position.name} ({self.organism})"
+    
+    @property
+    def full_name(self):
+        return f"{self.firstName} {self.lastName}"

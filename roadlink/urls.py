@@ -38,8 +38,8 @@ urlpatterns = [
     # path('driver/', include('driver.urls')),
     path('mission/', include('mission.urls')),
     path('organism/', include('organism.urls')),
-    # path('repair/', include('repair.urls')),
+    path('repair/', include('repair.urls')),
+    path('provider/', include('provider.urls')),
     path('vehicle/', include('vehicle.urls')),
     path('', include('home.urls')),
-    # path('report/', include('report.urls'))
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

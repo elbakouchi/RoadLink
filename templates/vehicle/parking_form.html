@@ -1,24 +1,10 @@
-{% extends 'base/base1.html' %}
+{% extends 'tailwind/form_base.html' %}
 {% load static i18n %}
 
 {% block title %}{% if object.pk %}{% trans "Edit Parking" %}{% else %}{% trans "Create Parking" %}{% endif %}{% endblock %}
 
-{% block content %}
-    <div class="card">
-        <div class="card-header">
-            <h3 class="card-title">{% if object.pk %}{% trans "Edit Parking" %}{% else %}{% trans "Create Parking" %}{% endif %}</h3>
-        </div>
-        <div class="card-body">
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-primary">
-                    {% if object.pk %}{% trans "Save Changes" %}{% else %}{% trans "Create" %}{% endif %}
-                </button>
-                <a href="{% url 'vehicle:parking_list' %}" class="btn btn-secondary">
-                    <i class="fas fa-times"></i> {% trans "Cancel" %}
-                </a>
-            </form>
-        </div>
-    </div>
-{% endblock %}
+{% block form_title_edit %}Edit{% endblock %}
+{% block form_title_create %}Create{% endblock %}
+{% block form_subject %}Parking Facility{% endblock %}
+{% block form_description %}Manage parking lot and facility information{% endblock %}
+{% block cancel_url %}{% url 'vehicle:parking_list' %}{% endblock %}

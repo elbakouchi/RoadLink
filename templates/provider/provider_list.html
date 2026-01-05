@@ -1,0 +1,90 @@
+{% extends "tailwind/list_base.html" %}
+{% load i18n %}
+
+{% block list_title %}{% trans "Providers" %}{% endblock %}
+
+{% block list_description %}{% trans "Manage all service providers and suppliers" %}{% endblock %}
+
+{% block list_actions %}
+<a href="{% url 'provider:provider_create' %}" class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-red-500 to-pink-600 text-white font-medium rounded-lg hover:from-red-600 hover:to-pink-700 transition-all duration-200 shadow-md hover:shadow-lg">
+  <i class="fas fa-plus mr-2"></i>
+  {% trans "New Provider" %}
+</a>
+{% endblock %}
+
+{% block table_headers %}
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Name" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Email" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Phone" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Address" %}</th>
+{% endblock %}
+
+{% block table_body %}
+{% for provider in providers %}
+<tr class="hover:bg-gray-50 transition-colors duration-150">
+  <td class="px-6 py-4 text-sm text-gray-900 font-medium">
+    <div class="flex items-center space-x-3">
+      <div class="h-8 w-8 rounded-full bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center text-white text-sm font-bold shadow-sm">
+        {{ provider.name|first|upper }}
+      </div>
+      <span>{{ provider.name }}</span>
+    </div>
+  </td>
+  <td class="px-6 py-4 text-sm text-gray-600">
+    {% if provider.email %}
+      <a href="mailto:{{ provider.email }}" class="text-blue-600 hover:text-blue-700 hover:underline">
+        <i class="fas fa-envelope mr-1"></i>{{ provider.email }}
+      </a>
+    {% else %}
+      <span class="text-gray-400">-</span>
+    {% endif %}
+  </td>
+  <td class="px-6 py-4 text-sm text-gray-600">
+    {% if provider.phone %}
+      <a href="tel:{{ provider.phone }}" class="text-blue-600 hover:text-blue-700 hover:underline">
+        <i class="fas fa-phone mr-1"></i>{{ provider.phone }}
+      </a>
+    {% else %}
+      <span class="text-gray-400">-</span>
+    {% endif %}
+  </td>
+  <td class="px-6 py-4 text-sm text-gray-600">
+    {% if provider.address %}
+      <i class="fas fa-map-marker-alt text-gray-400 mr-2"></i>{{ provider.address }}
+    {% else %}
+      <span class="text-gray-400">-</span>
+    {% endif %}
+  </td>
+  <td class="px-6 py-4 text-sm text-right space-x-2">
+    <a href="{% url 'provider:provider_update' provider.pk %}" class="inline-flex items-center px-3 py-1 bg-blue-50 text-blue-600 rounded hover:bg-blue-100 transition-colors duration-150">
+      <i class="fas fa-edit"></i>
+    </a>
+    {% if user.is_superuser %}
+    <a href="{% url 'provider:provider_delete' provider.pk %}" class="inline-flex items-center px-3 py-1 bg-red-50 text-red-600 rounded hover:bg-red-100 transition-colors duration-150">
+      <i class="fas fa-trash"></i>
+    </a>
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="100" class="px-6 py-12 text-center">
+    <div class="flex flex-col items-center justify-center">
+      <i class="fas fa-briefcase text-gray-300 text-5xl mb-4"></i>
+      <p class="text-gray-500 text-lg font-medium">{% trans "No providers found" %}</p>
+      <p class="text-gray-400 text-sm mt-1">{% trans "Get started by creating a new provider" %}</p>
+    </div>
+  </td>
+</tr>
+{% endfor %}
+{% endblock %}
+
+{% block list_footer %}
+<div class="px-6 py-4 text-sm text-gray-600 border-t border-gray-200">
+  {% blocktrans count counter=providers|length %}
+    Showing {{ counter }} provider
+  {% plural %}
+    Showing {{ counter }} providers
+  {% endblocktrans %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "tailwind/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-lg shadow-sm p-8">
+    <div class="text-center">
+      <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-6">
+        <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">{% trans "Delete Insurance Provider" %}</h2>
+      <p class="text-gray-600 mb-6">
+        {% blocktrans with name=object.name %}
+          Are you sure you want to delete the insurance provider "{{ name }}"? This action cannot be undone.
+        {% endblocktrans %}
+      </p>
+    </div>
+
+    <form method="post" class="mt-8">
+      {% csrf_token %}
+      <div class="flex justify-center space-x-4">
+        <a href="{% url 'provider:insuranceprovider_list' %}" class="px-6 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300 transition-colors duration-200">
+          {% trans "Cancel" %}
+        </a>
+        <button type="submit" class="px-6 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-colors duration-200 inline-flex items-center">
+          <i class="fas fa-trash mr-2"></i>
+          {% trans "Delete" %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

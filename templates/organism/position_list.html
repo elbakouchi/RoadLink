@@ -1,0 +1,78 @@
+{% extends 'tailwind/list_base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Positions" %}{% endblock %}
+
+{% block list_title %}Positions{% endblock %}
+{% block list_description %}Manage employee positions and roles{% endblock %}
+
+{% block list_actions %}
+<a href="{% url 'organism:position_create' %}" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg">
+  <i class="fas fa-plus"></i>
+  {% trans "New Position" %}
+</a>
+{% endblock %}
+
+{% block table_headers %}
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Name" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Code" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Salary Grade" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Status" %}</th>
+{% endblock %}
+
+{% block table_body %}
+{% if positions %}
+  {% for position in positions %}
+  <tr class="hover:bg-gray-50 transition-colors">
+    <td class="px-6 py-4 text-sm font-semibold text-gray-700">{{ position.name }}</td>
+    <td class="px-6 py-4 text-sm text-gray-600">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
+        {{ position.code }}
+      </span>
+    </td>
+    <td class="px-6 py-4 text-sm text-gray-600">{{ position.salary_grade|default:"—" }}</td>
+    <td class="px-6 py-4 text-sm">
+      {% if position.isActive %}
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+        <i class="fas fa-check-circle text-current text-xs"></i>
+        Active
+      </span>
+      {% else %}
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+        <i class="fas fa-times-circle text-current text-xs"></i>
+        Inactive
+      </span>
+      {% endif %}
+    </td>
+    <td class="px-6 py-4">
+      <div class="flex gap-2">
+        <a href="{% url 'organism:position_update' position.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors" title="Edit">
+          <i class="fas fa-edit"></i>
+          <span class="hidden sm:inline">Edit</span>
+        </a>
+        {% if user.is_superuser %}
+        <a href="{% url 'organism:position_delete' position.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg text-sm font-medium transition-colors" title="Delete">
+          <i class="fas fa-trash"></i>
+          <span class="hidden sm:inline">Delete</span>
+        </a>
+        {% endif %}
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+{% else %}
+  <tr>
+    <td colspan="5" class="px-6 py-12 text-center">
+      <div class="flex flex-col items-center justify-center">
+        <i class="fas fa-briefcase text-gray-300 text-5xl mb-4"></i>
+        <p class="text-gray-500 text-lg font-medium">No positions yet</p>
+        <p class="text-gray-400 text-sm mt-1">Add your first position to get started</p>
+      </div>
+    </td>
+  </tr>
+{% endif %}
+{% endblock %}
+
+{% block list_footer %}
+Showing <span class="font-semibold">{{ positions|length }}</span> position{{ positions|length|pluralize }}
+{% endblock %}

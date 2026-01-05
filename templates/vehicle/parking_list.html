@@ -1,42 +1,68 @@
-{% extends 'base/base1.html' %}
+{% extends 'tailwind/list_base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Parking List" %}{% endblock %}
+{% block title %}{% trans "Parking Facilities" %}{% endblock %}
 
-{% block content %}
-    <div class="card">
-        <div class="card-header">
-            <h3 class="card-title">{% trans "Parkings" %}</h3>
-            <div class="card-tools">
-                <a href="{% url 'vehicle:parking_create' %}" class="btn btn-success">
-                    <i class="fas fa-plus"></i> {% trans "Add New Parking" %}
-                </a>
-            </div>
+{% block list_title %}Parking Facilities{% endblock %}
+{% block list_description %}Manage vehicle parking locations{% endblock %}
+
+{% block list_actions %}
+<a href="{% url 'vehicle:parking_create' %}" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-slate-600 to-gray-600 hover:from-slate-700 hover:to-gray-700 text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg">
+  <i class="fas fa-plus"></i>
+  {% trans "New Parking" %}
+</a>
+{% endblock %}
+
+{% block table_headers %}
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Facility Name" %}</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Capacity" %}</th>
+{% endblock %}
+
+{% block table_body %}
+{% if parkings %}
+  {% for parking in parkings %}
+  <tr class="hover:bg-gray-50 transition-colors">
+    <td class="px-6 py-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 font-semibold">
+          <i class="fas fa-parking"></i>
         </div>
-        <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>{% trans "Name" %}</th>
-                        <th>{% trans "Actions" %}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for parking in parkings %}
-                        <tr>
-                            <td>{{ parking.name }}</td>
-                            <td>
-                                <a href="{% url 'vehicle:parking_update' parking.pk %}" class="btn btn-sm btn-primary">
-                                    <i class="fas fa-edit"></i> {% trans "Edit" %}
-                                </a>
-                                <a href="{% url 'vehicle:parking_delete' parking.pk %}" class="btn btn-sm btn-danger">
-                                    <i class="fas fa-trash"></i> {% trans "Delete" %}
-                                </a>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
+        <p class="text-sm font-semibold text-gray-700">{{ parking.name }}</p>
+      </div>
+    </td>
+    <td class="px-6 py-4">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+        <i class="fas fa-car text-current text-xs"></i>
+        {% trans "Lot" %}
+      </span>
+    </td>
+    <td class="px-6 py-4">
+      <div class="flex gap-2">
+        <a href="{% url 'vehicle:parking_update' parking.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors" title="Edit">
+          <i class="fas fa-edit"></i>
+          <span class="hidden sm:inline">Edit</span>
+        </a>
+        <a href="{% url 'vehicle:parking_delete' parking.pk %}" class="inline-flex items-center gap-1 px-3 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg text-sm font-medium transition-colors" title="Delete">
+          <i class="fas fa-trash"></i>
+          <span class="hidden sm:inline">Delete</span>
+        </a>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+{% else %}
+  <tr>
+    <td colspan="3" class="px-6 py-12 text-center">
+      <div class="flex flex-col items-center justify-center">
+        <i class="fas fa-parking text-gray-300 text-5xl mb-4"></i>
+        <p class="text-gray-500 text-lg font-medium">No parking facilities yet</p>
+        <p class="text-gray-400 text-sm mt-1">Add your first parking facility to get started</p>
+      </div>
+    </td>
+  </tr>
+{% endif %}
+{% endblock %}
+
+{% block list_footer %}
+Showing <span class="font-semibold">{{ parkings|length }}</span> parking{{ parkings|length|pluralize }}
 {% endblock %}

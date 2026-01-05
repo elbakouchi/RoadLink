@@ -151,8 +151,22 @@ ASGI_APPLICATION = 'roadlink.asgi.application'
 # Parse the database URL
 DATABASE_URL = os.environ.get('DATABASE_URL')
 if DATABASE_URL:
+    # Parse DATABASE_URL manually to ensure proper OPTIONS handling
+    from urllib.parse import urlparse
+    db_config = urlparse(DATABASE_URL)
     DATABASES = {
-        'default': env.db(),  # Use django-environ to parse DATABASE_URL
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': db_config.path[1:],
+            'USER': db_config.username,
+            'PASSWORD': db_config.password,
+            'HOST': db_config.hostname,
+            'PORT': db_config.port or 5432,
+            'CONN_MAX_AGE': 0,  # Disable connection pooling to avoid cursor issues
+            'OPTIONS': {
+                'connect_timeout': 30,
+            },
+        }
     }
 else:
     # Fallback to the original configuration if DATABASE_URL is not set
@@ -164,11 +178,10 @@ else:
             'PASSWORD': '0000',
             'HOST': 'localhost',
             'PORT': '5432',
+            'CONN_MAX_AGE': 0,  # Disable connection pooling
             'OPTIONS': {
-                'MAX_CONN_AGE': 60,
                 'connect_timeout': 30,
             },
-            'CONN_MAX_AGE': 60,
         }
     }
 

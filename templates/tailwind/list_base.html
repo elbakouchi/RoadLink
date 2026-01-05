@@ -1,0 +1,97 @@
+{% extends 'tailwind/base.html' %}
+{% load static i18n %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="space-y-6">
+  <!-- Header Section -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800">{% block list_title %}List{% endblock %}</h1>
+      <p class="text-gray-600 mt-1">{% block list_description %}Manage your items{% endblock %}</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="mt-4 md:mt-0 flex gap-3">
+      {% block list_actions %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Main List Card -->
+  <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+    <!-- Table Responsive Wrapper -->
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <!-- Table Header -->
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            {% block table_headers %}
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Column</th>
+            {% endblock %}
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">{% trans "Actions" %}</th>
+          </tr>
+        </thead>
+        
+        <!-- Table Body -->
+        <tbody class="divide-y divide-gray-200">
+          {% block table_body %}
+          <tr class="hover:bg-gray-50 transition-colors">
+            <td class="px-6 py-4 text-sm text-gray-600">No items found</td>
+          </tr>
+          {% endblock %}
+          
+          {% if not items and list_items_var %}
+            <tr>
+              <td colspan="100" class="px-6 py-12 text-center">
+                <div class="flex flex-col items-center justify-center">
+                  <i class="fas fa-inbox text-gray-300 text-5xl mb-4"></i>
+                  <p class="text-gray-500 text-lg font-medium">No items found</p>
+                  <p class="text-gray-400 text-sm mt-1">Get started by creating a new item</p>
+                </div>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer with Stats (Optional) -->
+    <div class="bg-gray-50 border-t border-gray-200 px-6 py-4">
+      <p class="text-sm text-gray-600">
+        {% block list_footer %}
+        Showing <span class="font-semibold">{{ items|length }}</span> items
+        {% endblock %}
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Smooth table row hover effects */
+  tbody tr {
+    transition: background-color 0.2s ease;
+  }
+
+  tbody tr:hover {
+    background-color: #f9fafb;
+  }
+
+  /* Action button group styling */
+  .action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* Responsive table adjustments */
+  @media (max-width: 768px) {
+    .overflow-x-auto {
+      font-size: 0.875rem;
+    }
+    
+    table th, table td {
+      padding: 0.75rem;
+    }
+  }
+</style>
+{% endblock %}

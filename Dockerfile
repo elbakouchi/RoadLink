@@ -47,6 +47,6 @@ RUN chmod +x /wait-for-db.sh
 # Expose the port the application runs on
 EXPOSE 8000
 
-# Use gunicorn for production (already in requirements.txt)
-# For development, you can override with: docker run ... python manage.py runserver 0.0.0.0:8000
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "roadlink.wsgi:application"]
+# Use gunicorn with a single worker to avoid database connection issues with multiple workers
+# For production, increase workers after verifying database connection pool settings
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "4", "--timeout", "120", "roadlink.asgi:application"]

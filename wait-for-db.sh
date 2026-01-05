@@ -24,9 +24,22 @@ conn.close()" 2>/dev/null; do
     sleep 2
 done
 
-echo "Database is ready, running migrations..."
-python manage.py migrate --settings=roadlink.settings
+echo "Database is ready!"
+echo "Running Django migrations..."
+python manage.py migrate --no-input || {
+    echo "Migration failed!"
+    exit 1
+}
+
+echo "Migrations completed successfully!"
 echo "Collecting static files..."
-python manage.py collectstatic --noinput --settings=roadlink.settings
+python manage.py collectstatic --noinput --clear || {
+    echo "Static files collection failed!"
+    exit 1
+}
+
+
+
+echo "Static files collected successfully!"
 echo "Starting Gunicorn server..."
-exec gunicorn --bind 0.0.0.0:8000 --workers 3 roadlink.wsgi:application
+exec gunicorn --bind 0.0.0.0:8000 --workers 1 --threads 4 --timeout 120 roadlink.wsgi:application

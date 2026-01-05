@@ -6,104 +6,139 @@
 {% block title %}RoadLink - Sign Up{% endblock %}
 
 {% block content %}
-<div class="bg-white rounded-2xl shadow-2xl p-8 backdrop-blur-xl bg-opacity-95">
+<div class="auth-card">
+  <!-- Header -->
   <div class="text-center mb-8">
-    <div class="inline-flex items-center justify-center h-16 w-16 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full mb-4">
-      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
-      </svg>
+    <div class="inline-flex items-center justify-center h-16 w-16 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full mb-4 shadow-lg">
+      <i class="fas fa-user-plus text-white text-2xl"></i>
     </div>
-    <h2 class="text-3xl font-bold text-gray-800">Create Account</h2>
-    <p class="text-gray-600 mt-2">Sign up to get started with RoadLink</p>
+    <h1 class="text-3xl font-bold text-gray-800">Create Account</h1>
+    <p class="text-gray-600 mt-1">Join RoadLink fleet management</p>
   </div>
   
-  <form class="signup-form" method="POST" action="{% url 'account:signup' %}" >
+  <!-- Form -->
+  <form method="POST" action="{% url 'account:signup' %}" class="space-y-4">
     {% csrf_token %}
+    
     {% if request.GET.next %}
-        <input type="hidden" name="next" value="{{ request.GET.next }}" />
+      <input type="hidden" name="next" value="{{ request.GET.next }}" />
     {% endif %}
     
+    <!-- Error Messages -->
     {% if form.errors %}
-        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 flex items-center">
-          <i class="fas fa-exclamation-triangle mr-2"></i> Please correct the errors below.
+      <div class="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
+        <i class="fas fa-exclamation-circle text-red-600 flex-shrink-0 mt-0.5"></i>
+        <div>
+          <h3 class="font-semibold text-red-800">Please correct the errors</h3>
+          <p class="text-red-700 text-sm mt-1">There were issues with your registration. Please check the fields below.</p>
         </div>
+      </div>
     {% endif %}
     
-    <div class="mb-4">
-      <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+    <!-- Username Field -->
+    <div>
+      <label for="id_username" class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
       <div class="relative">
-        <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
-        {% render_field form.username type="text" id="username" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your username" %}
+        <i class="fas fa-user absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+        {% render_field form.username class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="Choose a username" %}
       </div>
       {% if form.username.errors %}
-        <p class="mt-1 text-sm text-red-600">{{ form.username.errors.0 }}</p>
+        <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+          <i class="fas fa-circle-exclamation text-xs"></i>
+          {{ form.username.errors.0 }}
+        </p>
       {% endif %}
     </div>
     
-    <div class="grid grid-cols-2 gap-3 mb-4">
+    <!-- Name Fields -->
+    <div class="grid grid-cols-2 gap-3">
       <div>
-        <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+        <label for="id_first_name" class="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
         <div class="relative">
-          <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
-          {% render_field form.first_name type="text" id="first_name" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="First name" %}
+          <i class="fas fa-user absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+          {% render_field form.first_name class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="First name" %}
         </div>
         {% if form.first_name.errors %}
-          <p class="mt-1 text-sm text-red-600">{{ form.first_name.errors.0 }}</p>
+          <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+            <i class="fas fa-circle-exclamation text-xs"></i>
+            {{ form.first_name.errors.0 }}
+          </p>
         {% endif %}
       </div>
       
       <div>
-        <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+        <label for="id_last_name" class="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
         <div class="relative">
-          <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
-          {% render_field form.last_name type="text" id="last_name" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Last name" %}
+          <i class="fas fa-user absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+          {% render_field form.last_name class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="Last name" %}
         </div>
         {% if form.last_name.errors %}
-          <p class="mt-1 text-sm text-red-600">{{ form.last_name.errors.0 }}</p>
+          <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+            <i class="fas fa-circle-exclamation text-xs"></i>
+            {{ form.last_name.errors.0 }}
+          </p>
         {% endif %}
       </div>
     </div>
     
-    <div class="mb-4">
-      <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+    <!-- Email Field -->
+    <div>
+      <label for="id_email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
       <div class="relative">
-        <i class="fas fa-envelope absolute left-3 top-3.5 text-gray-400"></i>
-        {% render_field form.email type="email" id="email" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your email" %}
+        <i class="fas fa-envelope absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+        {% render_field form.email class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="your.email@example.com" %}
       </div>
       {% if form.email.errors %}
-        <p class="mt-1 text-sm text-red-600">{{ form.email.errors.0 }}</p>
+        <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+          <i class="fas fa-circle-exclamation text-xs"></i>
+          {{ form.email.errors.0 }}
+        </p>
       {% endif %}
     </div>
     
-    <div class="mb-4">
-      <label for="password1" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+    <!-- Password Field -->
+    <div>
+      <label for="id_password1" class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
       <div class="relative">
-        <i class="fas fa-lock absolute left-3 top-3.5 text-gray-400"></i>
-        {% render_field form.password1 type="password" id="password1" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your password" %}
+        <i class="fas fa-lock absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+        {% render_field form.password1 class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="Create a strong password" %}
       </div>
       {% if form.password1.errors %}
-        <p class="mt-1 text-sm text-red-600">{{ form.password1.errors.0 }}</p>
+        <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+          <i class="fas fa-circle-exclamation text-xs"></i>
+          {{ form.password1.errors.0 }}
+        </p>
       {% endif %}
     </div>
     
-    <div class="mb-6">
-      <label for="password2" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+    <!-- Confirm Password Field -->
+    <div>
+      <label for="id_password2" class="block text-sm font-semibold text-gray-700 mb-2">Confirm Password</label>
       <div class="relative">
-        <i class="fas fa-lock absolute left-3 top-3.5 text-gray-400"></i>
-        {% render_field form.password2 type="password" id="password2" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Confirm your password" %}
+        <i class="fas fa-lock absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+        {% render_field form.password2 class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" placeholder="Re-enter your password" %}
       </div>
       {% if form.password2.errors %}
-        <p class="mt-1 text-sm text-red-600">{{ form.password2.errors.0 }}</p>
+        <p class="text-red-600 text-sm mt-1.5 flex items-center gap-1">
+          <i class="fas fa-circle-exclamation text-xs"></i>
+          {{ form.password2.errors.0 }}
+        </p>
       {% endif %}
     </div>
     
-    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 shadow-lg hover:shadow-xl">
-      <i class="fas fa-user-plus mr-2"></i>Create Account
+    <!-- Submit Button -->
+    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-6">
+      <i class="fas fa-user-plus"></i>
+      <span>Create Account</span>
     </button>
-    
-    <div class="mt-6 text-center">
-      <p class="text-gray-600">Already have an account? <a href="{% url 'account:login' %}" class="font-semibold text-blue-600 hover:text-blue-700 transition">Sign in</a></p>
-    </div>
   </form>
+  
+  <!-- Footer -->
+  <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+    <p class="text-gray-600 text-sm">
+      Already have an account? 
+      <a href="{% url 'account:login' %}" class="font-semibold text-blue-600 hover:text-blue-700 transition">Sign in</a>
+    </p>
+  </div>
 </div>
 {% endblock %}

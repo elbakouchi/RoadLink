@@ -11,8 +11,8 @@ class Book(models.Model):
     destination = models.CharField(max_length=100)
     distance = models.DecimalField(max_digits=20, default=0, decimal_places=2)
     bookingDate = models.DateTimeField(default=timezone.now)
-    startDate = models.DateTimeField("Start date ")
-    endDate = models.DateTimeField("end date ")
+    startDate = models.DateTimeField("Start date")
+    endDate = models.DateTimeField("End date")
     securityDeposit = models.IntegerField()
     status_CHOICES = (
         ('B', 'booked'),
